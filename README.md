@@ -21,7 +21,7 @@ Online banking and e-commerce have increased the volume of financial transaction
 
 ## Dataset
 
-`Dataset/1-Blockchain_Fraud.csv` has about 9,800 blockchain accounts with transaction features (average time between sent and received transactions, number of sent and received transactions, min/max/average values, unique counterparties, and more). The `FLAG` column is the label: `0` is normal, `1` is fraud. `Dataset/testData.csv` holds a few sample rows for prediction.
+`Blockchain_Fraud.csv` (not stored in this repo, see "Get the dataset" below) has about 9,800 blockchain accounts with transaction features (average time between sent and received transactions, number of sent and received transactions, min/max/average values, unique counterparties, and more). The `FLAG` column is the label: `0` is normal, `1` is fraud. `Dataset/testData.csv` holds a few sample rows for prediction.
 
 Preprocessing: normalize values, replace missing values with 0, and drop non-numeric columns. The data is split 80% train and 20% test.
 
@@ -57,11 +57,14 @@ The tkinter GUI has one button per step:
 ```
 Main.py                       # tkinter app: preprocessing, models, comparison graph
 run.bat                       # launches the app on Windows
-Dataset/1-Blockchain_Fraud.csv  # training data
-Dataset/testData.csv            # sample rows for prediction
+Dataset/testData.csv            # sample rows for prediction (put Blockchain_Fraud.csv here too)
 model/                          # the Keras network is saved here after the first run
 table.html                    # results table from a run
 ```
+
+## Get the dataset
+
+The training data is a large public Ethereum fraud dataset (about 9,840 rows, 2.9 MB, `FLAG` label). Download it from [Kaggle: Ethereum Fraud Detection Dataset](https://www.kaggle.com/datasets/vagifa/ethereum-frauddetection-dataset) and save it as `Dataset/Blockchain_Fraud.csv`. The Kaggle file is named `transaction_dataset.csv`, so rename it. `Dataset/testData.csv` is included for a quick prediction test.
 
 ## Run it
 
@@ -70,7 +73,7 @@ pip install numpy pandas matplotlib seaborn scikit-learn keras tensorflow
 python Main.py
 ```
 
-The app asks you to pick the dataset file, so select `Dataset/1-Blockchain_Fraud.csv`. The first deep network run trains the model and saves it to `model/`.
+The app asks you to pick the dataset file, so select `Dataset/Blockchain_Fraud.csv` (see below). The first deep network run trains the model and saves it to `model/`.
 
 On Windows you can also double-click `run.bat`. The code was written for an older Keras/TensorFlow version, so use a matching environment (for example Python 3.7 with TensorFlow 1.x or 2.x with legacy Keras).
 
