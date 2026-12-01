@@ -21,7 +21,7 @@ Online banking and e-commerce have increased the volume of financial transaction
 
 ## Dataset
 
-`Dataset/Blockchain_Fraud.csv` has about 9,800 blockchain accounts with transaction features (average time between sent and received transactions, number of sent and received transactions, min/max/average values, unique counterparties, and more). The `FLAG` column is the label: `0` is normal, `1` is fraud. `Dataset/testData.csv` holds a few sample rows for prediction.
+`Dataset/1-Blockchain_Fraud.csv` has about 9,800 blockchain accounts with transaction features (average time between sent and received transactions, number of sent and received transactions, min/max/average values, unique counterparties, and more). The `FLAG` column is the label: `0` is normal, `1` is fraud. `Dataset/testData.csv` holds a few sample rows for prediction.
 
 Preprocessing: normalize values, replace missing values with 0, and drop non-numeric columns. The data is split 80% train and 20% test.
 
@@ -57,10 +57,9 @@ The tkinter GUI has one button per step:
 ```
 Main.py                       # tkinter app: preprocessing, models, comparison graph
 run.bat                       # launches the app on Windows
-Dataset/Blockchain_Fraud.csv  # training data
-Dataset/testData.csv          # sample rows for prediction
-model/model.json              # saved Keras network architecture
-model/model_weights.h5        # saved Keras network weights
+Dataset/1-Blockchain_Fraud.csv  # training data
+Dataset/testData.csv            # sample rows for prediction
+model/                          # the Keras network is saved here after the first run
 table.html                    # results table from a run
 ```
 
@@ -70,6 +69,8 @@ table.html                    # results table from a run
 pip install numpy pandas matplotlib seaborn scikit-learn keras tensorflow
 python Main.py
 ```
+
+The app asks you to pick the dataset file, so select `Dataset/1-Blockchain_Fraud.csv`. The first deep network run trains the model and saves it to `model/`.
 
 On Windows you can also double-click `run.bat`. The code was written for an older Keras/TensorFlow version, so use a matching environment (for example Python 3.7 with TensorFlow 1.x or 2.x with legacy Keras).
 
